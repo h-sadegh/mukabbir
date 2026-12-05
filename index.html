@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مکبّر | صدای تو، بلندتر از همیشه</title>
-<meta name="description" content="مکبّر — اپلیکیشن صدایی برای ساخت، تقویت و اشتراک‌گذاری صدای شما.">
+<title>مکبّر | همراه هوشمند نماز</title>
+<meta name="description" content="مکبّر — دستیار نماز با دوربین گوشی: رکعت‌شمار خودکار، اعلام صوتی مراحل نماز و نمایش زنده روی مانیتور. همهٔ پردازش روی خودِ گوشی، بدون اینترنت.">
+<meta property="og:title" content="مکبّر | همراه هوشمند نماز">
+<meta property="og:description" content="با دوربین گوشی نمازت را تشخیص می‌دهد: رکعت‌ها را می‌شمارد و مرحله‌ها را با صدا اعلام می‌کند. کاملاً آفلاین و فارسی.">
+<meta property="og:image" content="logo.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<link rel="icon" type="image/png" href="logo.png">
 <script>document.documentElement.classList.add("js")</script>
 <style>
   :root {
@@ -64,6 +67,7 @@
     display:grid; place-items:center; font-size:1.05rem;
     box-shadow:0 4px 18px rgba(124,92,255,.45);
   }
+  .logo img.mark { width:37px; height:37px; border-radius:10px; padding:0; background:none; object-fit:cover; }
   .nav-links { display:flex; gap:26px; }
   .nav-links a { color:var(--text-dim); text-decoration:none; font-size:.92rem; transition:color .2s; }
   .nav-links a:hover { color:var(--text); }
@@ -214,7 +218,7 @@
 <div class="grid-lines"></div>
 
 <nav>
-  <a class="logo" href="#"><span class="mark">🎙️</span> مکبّر</a>
+  <a class="logo" href="#"><img class="mark" src="logo.png" alt="لوگوی مکبّر"> مکبّر</a>
   <div class="nav-links">
     <a href="#features">امکانات</a>
     <a href="#how">چطور کار می‌کند؟</a>
@@ -225,17 +229,17 @@
 
 <header class="hero container">
   <div>
-    <span class="pill"><span class="dot"></span> نسخه ۲.۰ منتشر شد</span>
-    <h1>صدای تو،<br><span class="grad-text">بلندتر از همیشه</span></h1>
-    <p class="sub">با مکبّر صدا ضبط کن، با فیلترهای هوشمند پردازشش کن و در چند ثانیه با دنیا به اشتراک بذار — همه‌چیز توی یک اپلیکیشن ساده و سریع.</p>
+    <span class="pill"><span class="dot"></span> همراه هوشمند نماز — کاملاً فارسی</span>
+    <h1>نمازت را می‌بیند،<br>مرحله‌ها را <span class="grad-text">با صدا می‌گوید</span></h1>
+    <p class="sub">مکبّر با دوربین گوشی حرکات نمازت را تشخیص می‌دهد: رکعت‌ها را می‌شمارد، رکوع و سجده و قنوت را ثبت می‌کند و اگر بخواهی، هر مرحله را با صدای فارسی اعلام می‌کند — همهٔ پردازش روی خودِ گوشی، بدون اینترنت.</p>
     <div class="hero-cta">
       <a href="#download" class="btn btn-grad">📥 دانلود اپلیکیشن</a>
       <a href="#how" class="btn btn-ghost">▶ چطور کار می‌کند؟</a>
     </div>
     <div class="hero-badges">
-      <span>✦ بدون نیاز به ثبت‌نام پیچیده</span>
-      <span>✦ پردازش ابری سریع</span>
-      <span>✦ کاملاً فارسی</span>
+      <span>✦ بدون نیاز به اینترنت</span>
+      <span>✦ تصویرت هرگز از گوشی خارج نمی‌شود</span>
+      <span>✦ تشخیص نماز رایگان</span>
     </div>
   </div>
   <div class="phone-wrap">
@@ -244,24 +248,24 @@
       <div class="notch"></div>
       <div class="screen">
         <div>
-          <div class="scr-title">🎙️ در حال ضبط…</div>
-          <div class="scr-sub">کیفیت استودیویی • ۴۸kHz</div>
+          <div class="scr-title">🕌 نماز در جریان…</div>
+          <div class="scr-sub">رکعت ۲ از ۴ • دوربین • پردازش روی خود گوشی</div>
         </div>
         <div class="wave-card">
-          <div class="scr-sub">موج صوتی زنده</div>
+          <div class="scr-sub">وضعیت فعلی — تشخیص زنده</div>
           <div class="wave-bars">
             <i style="animation-delay:0s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.55s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.35s"></i>
           </div>
         </div>
         <div class="scr-row">
-          <div class="scr-chip"><b>۱۲:۳۴</b>مدت ضبط</div>
-          <div class="scr-chip"><b>HD</b>کیفیت صدا</div>
+          <div class="scr-chip"><b>۲</b>رکعت</div>
+          <div class="scr-chip"><b>✓</b>رکوع</div>
         </div>
         <div class="scr-row">
-          <div class="scr-chip"><b>✨ حذف نویز</b>هوشمند</div>
-          <div class="scr-chip"><b>🔊 تقویت</b>صدا</div>
+          <div class="scr-chip"><b>✓</b>سجده</div>
+          <div class="scr-chip"><b>⏱</b>قنوت</div>
         </div>
-        <button class="scr-btn">اشتراک‌گذاری صدا</button>
+        <button class="scr-btn">مکبّر همراه نمازت است</button>
       </div>
     </div>
   </div>
@@ -269,100 +273,101 @@
 
 <section id="features" class="container">
   <div class="sec-head reveal">
-    <h2>همه‌چیز برای <span class="grad-text">صدای حرفه‌ای</span></h2>
-    <p>مکبّر ابزارهایی در سطح استودیو می‌دهد، به سادگیِ یک ضبط صدا.</p>
+    <h2>هر چه <span class="grad-text">نمازت</span> لازم دارد</h2>
+    <p>تشخیص کامل نماز رایگان است؛ مانیتور و گفته‌شدن صوتی ویژهٔ اشتراک کامل.</p>
   </div>
   <div class="features">
     <div class="feature reveal">
-      <div class="f-icon">🎙️</div>
-      <h3>ضبط با کیفیت استودیو</h3>
-      <p>ضبط صدای شفاف و بلند با پشتیبانی از فرمت‌های باکیفیت، درست از گوشی‌ات.</p>
+      <div class="f-icon">📷</div>
+      <h3>تشخیص خودکار نماز</h3>
+      <p>با دوربین گوشی، رکوع و سجده و قنوت را خودش تشخیص می‌دهد؛ دیگر هیچ‌کس لازم نیست بشمارد که کجای نمازی.</p>
     </div>
     <div class="feature reveal">
-      <div class="f-icon">✨</div>
-      <h3>حذف نویز هوشمند</h3>
-      <p>نویز محیط به‌صورت خودکار پاک می‌شود و فقط صدای تو می‌ماند.</p>
+      <div class="f-icon">🧮</div>
+      <h3>رکعت‌شمار دقیق</h3>
+      <p>گیت‌های هوشمند ضدخطا، حرکات واقعی نماز را از دست‌وپاچلفتی‌های معمول تشخیص می‌دهند و رکعت‌ها را دقیق می‌شمارند.</p>
     </div>
     <div class="feature reveal">
       <div class="f-icon">🔊</div>
-      <h3>تقویت و پردازش</h3>
-      <p>اکولایزر، فیلترها و افکت‌های آماده برای اینکه صدا دقیقاً همان‌طور شود که می‌خواهی.</p>
+      <h3>گفته‌شدن با صدا</h3>
+      <p>تکبیرها و ورود به هر مرحله با صدای فارسی اعلام می‌شود؛ چشمت روی نماز است، گوشت با مکبّر — ویژهٔ اشتراک.</p>
     </div>
     <div class="feature reveal">
-      <div class="f-icon">⚡</div>
-      <h3>اشتراک‌گذاری فوری</h3>
-      <p>لینک صوتی بساز و توی پیام‌رسان‌ها و شبکه‌های اجتماعی منتشر کن؛ بدون دردسر.</p>
+      <div class="f-icon">🖥️</div>
+      <h3>نمایش روی مانیتور</h3>
+      <p>وضعیت زندهٔ نماز روی مانیتور مسجد یا خانه، از طریق همان شبکهٔ وای‌فای؛ بدون هیچ سیم و سروری — ویژهٔ اشتراک.</p>
     </div>
     <div class="feature reveal">
-      <div class="f-icon">☁️</div>
-      <h3>ذخیره ابری</h3>
-      <p>آرشیو امن صداهای تو در فضای ابری؛ همیشه در دسترس، همیشه سالم.</p>
+      <div class="f-icon">🛡️</div>
+      <h3>حریم خصوصی مطلق</h3>
+      <p>تمام پردازش تصویر روی خودِ گوشی انجام می‌شود؛ هیچ تصویری هرگز از دستگاهت خارج نمی‌شود.</p>
     </div>
     <div class="feature reveal">
-      <div class="f-icon">🔒</div>
-      <h3>حریم خصوصی کامل</h3>
-      <p>صداهای تو مال خودته. کنترل کامل روی اینکه چه کسی چه چیزی را می‌شنود.</p>
+      <div class="f-icon">📴</div>
+      <h3>کاملاً آفلاین</h3>
+      <p>بدون اینترنت، بدون ثبت‌نام، بدون سرور؛ فقط گوشی و نمازت. هر جا که هستی کار می‌کند.</p>
     </div>
   </div>
 </section>
 
 <section class="container">
   <div class="stats">
-    <div class="stat reveal"><b>+۵۰K</b><span>کاربر فعال</span></div>
-    <div class="stat reveal"><b>+۱M</b><span>صدای ساخته‌شده</span></div>
-    <div class="stat reveal"><b>۴.۸</b><span>امتیاز از کاربران</span></div>
-    <div class="stat reveal"><b>۲۴/۷</b><span>پشتیبانی فارسی</span></div>
+    <div class="stat reveal"><b>۰</b><span>تصویر ارسالی به هر سروری</span></div>
+    <div class="stat reveal"><b>۱۰۰٪</b><span>پردازش روی خودِ گوشی</span></div>
+    <div class="stat reveal"><b>۴</b><span>رکعت، تا آخرین سلام می‌شمارد</span></div>
+    <div class="stat reveal"><b>۲</b><span>فروشگاه ایرانی — به‌زودی</span></div>
   </div>
 </section>
 
 <section id="how" class="container">
   <div class="sec-head reveal">
     <h2>در <span class="grad-text">سه قدم</span> شروع کن</h2>
-    <p>از نصب تا انتشار اولین صدایت، کمتر از پنج دقیقه.</p>
+    <p>از نصب تا اولین نمازِ ثبت‌شده، کمتر از دو دقیقه.</p>
   </div>
   <div class="steps">
     <div class="step reveal">
       <div class="num"></div>
-      <h3>نصب و ضبط</h3>
-      <p>مکبّر را نصب کن و با یک لمس شروع به ضبط کن — بدون تنظیمات پیچیده.</p>
+      <h3>نصب و اجازهٔ دوربین</h3>
+      <p>مکبّر را نصب کن و فقط اجازهٔ دوربین بده — بدون ثبت‌نام و تنظیمات پیچیده.</p>
     </div>
     <div class="step reveal">
       <div class="num"></div>
-      <h3>پردازش و زیباسازی</h3>
-      <p>با حذف نویز خودکار، تقویت صدا و افکت‌ها، صدایت را حرفه‌ای کن.</p>
+      <h3>گوشی را در زاویه بگذار</h3>
+      <p>گوشی را جلوی خودت قرار بده تا دوربین قامتت را ببیند؛ پیش‌نمایش زنده نشان می‌دهد کجا بایستی.</p>
     </div>
     <div class="step reveal">
       <div class="num"></div>
-      <h3>انتشار و اشتراک</h3>
-      <p>لینک صدا را کپی کن و هرجا خواستی منتشرش کن. همین!</p>
+      <h3>نماز بخوان</h3>
+      <p>همین! مکبّر رکعت‌ها را می‌شمارد و مرحله‌ها را اعلام می‌کند؛ آخر نماز هم گزارش کامل جلسه را می‌بینی.</p>
     </div>
   </div>
 </section>
 
 <section id="download" class="container">
   <div class="cta-box reveal">
-    <h2>آماده‌ای صدایت رو به دنیا برسونی؟ 🎧</h2>
-    <p>همین حالا مکبّر را رایگان دانلود کن.</p>
+    <h2>آماده‌ای نمازت را مکبّری کنی؟ 🕌</h2>
+    <p>همین حالا نسخهٔ وب را دانلود کن؛ نسخهٔ کافه‌بازار و مایکت هم به‌زودی.</p>
     <div class="store-btns">
-      <a class="store" href="#">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8.79-.16 2.29-.9 3.46-.76 1.27.1 2.23.61 2.86 1.53-2.63 1.58-2.28 5.04.42 6.01-.56 1.46-1.28 2.91-1.82 3.39zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-        <span><small>دریافت از</small><b>App Store</b></span>
-      </a>
-      <a class="store" href="#">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8L13.7 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2zm11.5 8.8l2.6-2.6 3.6 2.1c1 .6 1 1.9 0 2.5l-3.6 2.1-2.6-2.6-1.5-1.5zm-1.4-1.5L4.9 1.9c.3-.1.7-.1 1 .1l10.6 6.1-2.8 2.8-1.4-1.4z"/></svg>
-        <span><small>دریافت از</small><b>Google Play</b></span>
-      </a>
-      <a class="store" href="#">
+      <a class="store" href="Mukabbir-latest.apk" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
         <span><small>دانلود مستقیم</small><b>فایل APK</b></span>
       </a>
+      <a class="store" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 7V6a6 6 0 1 1 12 0v1h2.1a1 1 0 0 1 1 .9l1 11A2 2 0 0 1 20.1 21H3.9a2 2 0 0 1-2-2.1l1-11a1 1 0 0 1 1-.9H6zm2 0h8V6a4 4 0 1 0-8 0v1z"/></svg>
+        <span><small>به‌زودی</small><b>کافه‌بازار</b></span>
+      </a>
+      <a class="store" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 7V6a6 6 0 1 1 12 0v1h2.1a1 1 0 0 1 1 .9l1 11A2 2 0 0 1 20.1 21H3.9a2 2 0 0 1-2-2.1l1-11a1 1 0 0 1 1-.9H6zm2 0h8V6a4 4 0 1 0-8 0v1z"/></svg>
+        <span><small>به‌زودی</small><b>مایکت</b></span>
+      </a>
     </div>
+    <p style="margin-top:26px; font-size:.82rem; color:var(--text-dim);">نسخهٔ وب همهٔ تشخیص نماز را رایگان دارد؛ «نمایش روی مانیتور» و «گفته‌شدن صوتی» فقط در نسخهٔ فروشگاه‌ها با اشتراک کامل فعال می‌شود.</p>
   </div>
 </section>
 
 <footer>
   <div class="container">
-    <div>🎙️ <b>مکبّر</b> — صدای تو، بلندتر از همیشه</div>
+    <div><img src="logo.png" alt="" style="width:22px; height:22px; border-radius:6px; vertical-align:-5px;"> <b>مکبّر</b> — صدای تو، بلندتر از همیشه</div>
     <div>
       <a href="#">قوانین</a> · <a href="#">حریم خصوصی</a> · <a href="#">تماس با ما</a>
     </div>
