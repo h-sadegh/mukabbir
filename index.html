@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="icon" type="image/png" href="logo.png">
-<script>document.documentElement.classList.add("js")</script>
 <style>
   :root {
     --bg: #04121f;
@@ -27,6 +26,9 @@
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
+  /* clip the decorative overflow (aurora blobs, glow ring) on every engine — without this
+     mobile browsers can pan the page sideways ("صفحه بهم می‌ریزد"). */
+  html, body { overflow-x:hidden; overflow-x:clip; }
   body {
     font-family:"Vazirmatn", system-ui, sans-serif;
     background:var(--bg);
@@ -102,10 +104,10 @@
   .hero-badges span { display:flex; align-items:center; gap:7px; }
   .hero-badges svg { width:17px; height:17px; color:var(--accent2); }
 
-  /* ── phone mockup ─────────────────────────── */
+  /* ── phone mockup (mirrors the real app UI — default theme «کاشی فیروزه») ── */
   .phone-wrap { display:flex; justify-content:center; position:relative; }
   .phone {
-    width:290px; height:590px; border-radius:44px; position:relative;
+    width:min(290px, 100%); height:590px; border-radius:44px; position:relative;
     background:#071622; border:1px solid rgba(255,255,255,.12);
     box-shadow:0 0 0 8px #0e2432, 0 0 0 9px rgba(255,255,255,.06), 0 40px 90px rgba(0,0,0,.65);
     animation:float 6s ease-in-out infinite;
@@ -113,21 +115,52 @@
   }
   @keyframes float { 50% { transform:translateY(-16px); } }
   .notch { position:absolute; top:12px; left:50%; transform:translateX(-50%); width:90px; height:22px; border-radius:12px; background:#0e2432; z-index:2; }
-  .screen { position:absolute; inset:0; padding:52px 20px 20px; display:flex; flex-direction:column; gap:16px; background:linear-gradient(180deg,#08202e 0%, #050f18 100%); }
-  .scr-title { font-size:.95rem; font-weight:800; }
-  .scr-sub { font-size:.72rem; color:var(--text-dim); }
-  .wave-card {
-    background:linear-gradient(135deg, rgba(110,193,242,.25), rgba(92,232,184,.12));
-    border:1px solid rgba(110,193,242,.35); border-radius:18px; padding:16px;
+  .screen {
+    position:absolute; inset:0; padding:46px 14px 14px;
+    display:flex; flex-direction:column; gap:10px;
+    background:#E5F5F4; color:#152127;
   }
-  .wave-bars { display:flex; align-items:center; gap:3px; height:46px; margin-top:10px; }
-  .wave-bars i { flex:1; background:var(--grad); border-radius:4px; opacity:.9; animation:wv 1.1s ease-in-out infinite; }
-  @keyframes wv { 0%,100% { transform:scaleY(.35);} 50% { transform:scaleY(1);} }
-  .scr-row { display:flex; gap:10px; }
-  .scr-chip { flex:1; background:var(--card); border:1px solid var(--card-border); border-radius:14px; padding:11px; font-size:.7rem; color:var(--text-dim); display:flex; flex-direction:column; gap:5px; }
-  .scr-chip b { color:var(--text); font-size:.82rem; }
-  .scr-btn { margin-top:auto; background:var(--grad); border:none; border-radius:14px; padding:13px; color:#fff; font-weight:800; font-size:.85rem; font-family:inherit; }
-  .play-dot { width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.14); display:grid; place-items:center; font-size:.7rem; }
+  .scr-top { display:flex; justify-content:flex-end; gap:10px; font-size:.8rem; color:#127478; padding-inline-end:2px; }
+  .scr-row2 { display:flex; gap:7px; }
+  .cam-box {
+    position:relative; flex:1.35; min-height:158px; border-radius:16px; overflow:hidden;
+    background:
+      linear-gradient(rgba(248,250,252,.09) 1px, transparent 1px) 0 0/100% 33.33%,
+      linear-gradient(90deg, rgba(248,250,252,.09) 1px, transparent 1px) 0 0/33.33% 100%,
+      linear-gradient(180deg, #39707e 0%, #285458 100%);
+  }
+  .cam-guide {
+    position:absolute; top:25%; left:25%; width:50%; height:50%;
+    border:1.5px solid rgba(248,250,252,.65);
+    border-radius:40% 40% 10px 10px;
+  }
+  .cam-head { position:absolute; top:31%; left:50%; transform:translateX(-50%); width:13%; height:13%; border-radius:50%; background:rgba(248,250,252,.5); }
+  .cam-shoulders { position:absolute; top:50%; left:50%; transform:translateX(-50%); width:36%; height:15%; border-radius:50% 50% 0 0; background:rgba(248,250,252,.35); }
+  .cam-label { position:absolute; bottom:4px; left:0; right:0; text-align:center; font-size:.58rem; color:#F8FAFC; }
+  .app-panel {
+    flex:1; background:#F5FFFD; border-radius:16px; border:1px solid #DFF2F0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:5px; text-align:center; padding:6px;
+  }
+  .app-panel small { color:#515D61; font-size:.62rem; line-height:1.35; }
+  .app-panel b { color:#127478; font-size:1.02rem; line-height:1.25; }
+  .timeline { display:flex; gap:5px; }
+  .timeline span {
+    flex:1; background:#DFF2F0; border-radius:9px; padding:9px 2px;
+    font-size:.62rem; text-align:center; color:#515D61; font-weight:600;
+  }
+  .timeline span.on { background:#127478; color:#fff; font-weight:800; box-shadow:0 3px 10px rgba(18,116,120,.35); }
+  .scr-btns { display:flex; gap:6px; margin-top:auto; }
+  .scr-btns span {
+    flex:1; background:#F5FFFD; border:1px solid #DFF2F0; border-radius:13px;
+    padding:12px 4px; color:#152127; font-weight:700; font-size:.66rem; text-align:center;
+  }
+  .scr-btns .primary {
+    flex:1.15; background:#127478; border-color:#127478;
+    color:#fff; font-weight:800; font-size:.7rem;
+    box-shadow:0 4px 14px rgba(18,116,120,.35);
+  }
+  .glow-ring { position:absolute; inset:-40px; border-radius:60px; background:var(--grad); filter:blur(90px); opacity:.28; z-index:-1; }
   .glow-ring { position:absolute; inset:-40px; border-radius:60px; background:var(--grad); filter:blur(90px); opacity:.28; z-index:-1; }
 
   /* ── sections ─────────────────────────────── */
@@ -135,9 +168,11 @@
   .sec-head { text-align:center; max-width:640px; margin:0 auto 60px; }
   .sec-head h2 { font-size:clamp(1.7rem,3.4vw,2.4rem); font-weight:900; margin-bottom:14px; }
   .sec-head p { color:var(--text-dim); }
+  /* reveal: only hidden when JS actually runs the observer (html.io set by the script below);
+     without JS — or if the observer is unavailable — everything stays visible. */
   .reveal { transition:.8s cubic-bezier(.16,1,.3,1); }
-  html.js .reveal { opacity:0; transform:translateY(28px); }
-  html.js .reveal.in { opacity:1; transform:none; }
+  html.io .reveal { opacity:0; transform:translateY(28px); }
+  html.io .reveal.in { opacity:1; transform:none; }
 
   .features { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
   .feature {
@@ -247,25 +282,37 @@
     <div class="phone">
       <div class="notch"></div>
       <div class="screen">
-        <div>
-          <div class="scr-title">🕌 نماز در جریان…</div>
-          <div class="scr-sub">رکعت ۲ از ۴ • دوربین • پردازش روی خود گوشی</div>
-        </div>
-        <div class="wave-card">
-          <div class="scr-sub">وضعیت فعلی — تشخیص زنده</div>
-          <div class="wave-bars">
-            <i style="animation-delay:0s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.55s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.35s"></i>
+        <div class="scr-top"><span>⬇</span><span>🎨</span><span>⚙</span></div>
+        <div class="scr-row2">
+          <div class="app-panel">
+            <small>آخرین تکبیر</small>
+            <b>الله اکبر</b>
+          </div>
+          <div class="cam-box">
+            <span class="cam-guide"></span>
+            <span class="cam-head"></span>
+            <span class="cam-shoulders"></span>
+            <span class="cam-label">پیش‌نمایش دوربین</span>
           </div>
         </div>
-        <div class="scr-row">
-          <div class="scr-chip"><b>۲</b>رکعت</div>
-          <div class="scr-chip"><b>✓</b>رکوع</div>
+        <div class="timeline">
+          <span class="on">قیام</span><span>رکوع</span><span>سجده</span><span>جلسه</span><span>تشهد</span>
         </div>
-        <div class="scr-row">
-          <div class="scr-chip"><b>✓</b>سجده</div>
-          <div class="scr-chip"><b>⏱</b>قنوت</div>
+        <div class="scr-row2">
+          <div class="app-panel">
+            <small>رکعت</small>
+            <b>۲ از ۴</b>
+          </div>
+          <div class="app-panel">
+            <small>مرحلهٔ فعلی</small>
+            <b>قیام</b>
+          </div>
         </div>
-        <button class="scr-btn">مکبّر همراه نمازت است</button>
+        <div class="scr-btns">
+          <span>قطع صدا</span>
+          <span>مانیتور</span>
+          <span class="primary">پایان نماز</span>
+        </div>
       </div>
     </div>
   </div>
@@ -376,13 +423,27 @@
 </footer>
 
 <script>
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: .15 });
-  document.querySelectorAll(".reveal").forEach((el, i) => {
-    el.style.transitionDelay = (i % 3) * 0.12 + "s";
-    io.observe(el);
-  });
+  // Reveal on scroll — only when IntersectionObserver exists; the html.io class gates the
+  // hiding CSS, so on any browser/WebView without it (or on script failure) the page simply
+  // shows everything instead of staying invisible.
+  (function () {
+    if (typeof IntersectionObserver === "undefined") return;
+    try {
+      document.documentElement.classList.add("io");
+      var io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: .15 });
+      document.querySelectorAll(".reveal").forEach((el, i) => {
+        el.style.transitionDelay = (i % 3) * 0.12 + "s";
+        io.observe(el);
+      });
+      // Safety net: never let content stay invisible — after 2s everything is revealed even
+      // if the observer never fires (some in-app WebViews don't).
+      setTimeout(() => document.querySelectorAll(".reveal:not(.in)").forEach(el => el.classList.add("in")), 2000);
+    } catch (_) {
+      document.documentElement.classList.remove("io");
+    }
+  })();
 </script>
 </body>
 </html>
