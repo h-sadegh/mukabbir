@@ -400,8 +400,16 @@
     <h3>تماس با پشتیبانی</h3>
     <p>پیام‌های شما مستقیم به تیم مکبّر می‌رسد و در سریع‌ترین زمان پاسخ می‌دهیم. برای گزارش ایراد، لاگ سشن را هم می‌توانید ضمیمه کنید.</p>
     <p style="margin-top:18px;">
-      <a class="btn btn-grad" href="mailto:hrs7000@gmail.com?subject=%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D9%85%DA%A9%D8%A8%D9%91%D8%B1">ارسال پیام</a>
+      <button class="btn btn-grad" id="support-toggle" type="button">ارسال پیام</button>
     </p>
+    <div id="support-form" hidden style="max-width:520px; margin:18px auto 0; text-align:right;">
+      <textarea id="support-text" rows="5" placeholder="متن پیام شما…"
+        style="width:100%; box-sizing:border-box; padding:12px 14px; border-radius:12px; border:1px solid rgba(127,127,127,.35); background:rgba(127,127,127,.08); color:inherit; font:inherit; resize:vertical;"></textarea>
+      <p style="margin:10px 0 0; display:flex; gap:10px; justify-content:flex-start; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-grad" id="support-send" type="button">ارسال</button>
+        <span id="support-note" style="font-size:.78rem; color:var(--text-dim);"></span>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -458,6 +466,28 @@
     } catch (_) {
       document.documentElement.classList.remove("io");
     }
+  })();
+
+  // Support form: «ارسال پیام» opens an in-page text box; ارسال hands the typed text to the
+  // user's own mail app (the site is static — no backend), fully prefilled.
+  (function () {
+    var toggle = document.getElementById("support-toggle");
+    if (!toggle) return;
+    var form = document.getElementById("support-form");
+    var text = document.getElementById("support-text");
+    var send = document.getElementById("support-send");
+    var note = document.getElementById("support-note");
+    toggle.addEventListener("click", function () {
+      form.hidden = !form.hidden;
+      if (!form.hidden) text.focus();
+    });
+    send.addEventListener("click", function () {
+      var body = text.value.trim();
+      if (!body) { note.textContent = "لطفاً متن پیام را بنویسید."; return; }
+      note.textContent = "";
+      var subject = encodeURIComponent("پشتیبانی مکبّر");
+      location.href = "mailto:hrs7000@gmail.com?subject=" + subject + "&body=" + encodeURIComponent(body);
+    });
   })();
 </script>
 </body>
