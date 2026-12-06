@@ -400,16 +400,55 @@
     <h3>تماس با پشتیبانی</h3>
     <p>پیام‌های شما مستقیم به تیم مکبّر می‌رسد و در سریع‌ترین زمان پاسخ می‌دهیم. برای گزارش ایراد، لاگ سشن را هم می‌توانید ضمیمه کنید.</p>
     <p style="margin-top:18px;">
-      <button class="btn btn-grad" id="support-toggle" type="button">ارسال پیام</button>
+      <button class="btn btn-grad" id="support-toggle" type="button" onclick="supportToggle()">ارسال پیام</button>
     </p>
     <div id="support-form" hidden style="max-width:520px; margin:18px auto 0; text-align:right;">
       <textarea id="support-text" rows="5" placeholder="متن پیام شما…"
         style="width:100%; box-sizing:border-box; padding:12px 14px; border-radius:12px; border:1px solid rgba(127,127,127,.35); background:rgba(127,127,127,.08); color:inherit; font:inherit; resize:vertical;"></textarea>
       <p style="margin:10px 0 0; display:flex; gap:10px; justify-content:flex-start; align-items:center; flex-wrap:wrap;">
-        <button class="btn btn-grad" id="support-send" type="button">ارسال</button>
+        <button class="btn btn-grad" id="support-send" type="button" onclick="supportSend()">ارسال</button>
         <span id="support-note" style="font-size:.78rem; color:var(--text-dim);"></span>
       </p>
     </div>
+    <script>
+      // Plain-ES5 globals wired through inline onclick: works in every WebView even if the
+      // page's main script (bottom of <body>) fails or its listeners never attach.
+      function supportToggle() {
+        var f = document.getElementById("support-form");
+        if (!f) return;
+        f.hidden = !f.hidden;
+        if (!f.hidden) {
+          var t = document.getElementById("support-text");
+          try { f.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (_) { f.scrollIntoView(); }
+          if (t) { try { t.focus(); } catch (_) {} }
+        }
+      }
+      function supportSend() {
+        var t = document.getElementById("support-text");
+        var n = document.getElementById("support-note");
+        var s = document.getElementById("support-send");
+        if (!t || !n || !s) return;
+        var body = t.value.replace(/^\s+|\s+$/g, "");
+        if (!body) { n.textContent = "لطفاً متن پیام را بنویسید."; return; }
+        s.disabled = true;
+        n.textContent = "در حال ارسال…";
+        var payload = "chat_id=" + encodeURIComponent("169427073") +
+          "&text=" + encodeURIComponent("🌐 پیام از سایت مکبّر:\n\n" + body);
+        var xhr = new XMLHttpRequest(); // XHR instead of fetch: works in older WebViews too
+        xhr.open("POST", "https://tapi.bale.ai/bot1728614754:m9RyC17nC3ybVnRGbMqaQpZ-tuEVCUwWq-4/sendMessage", true);
+        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) return;
+          s.disabled = false;
+          var ok = xhr.status >= 200 && xhr.status < 300;
+          var bad = xhr.status === 403; // bot blocked / wrong chat — server saw it, message didn't go
+          if (ok) { n.textContent = "پیام شما ارسال شد ✅"; t.value = ""; }
+          else if (bad) { n.textContent = "ارسال نشد — لطفاً از بخش «تماس با ما» به ما خبر بدهید."; }
+          else { n.textContent = "ارسال نشد؛ اتصال اینترنت را بررسی کنید."; }
+        };
+        xhr.send(payload);
+      }
+    </script>
   </div>
 </section>
 
@@ -468,41 +507,8 @@
     }
   })();
 
-  // Support form: «ارسال پیام» opens an in-page text box; ارسال calls the support Bale bot's
-  // sendMessage directly (urlencoded = CORS-simple, fire-and-forget) so the message lands in
-  // the developer's Bale chat — no mail app, no intermediate service.
-  (function () {
-    var toggle = document.getElementById("support-toggle");
-    if (!toggle) return;
-    var form = document.getElementById("support-form");
-    var text = document.getElementById("support-text");
-    var send = document.getElementById("support-send");
-    var note = document.getElementById("support-note");
-    var TOKEN = "1728614754:m9RyC17nC3ybVnRGbMqaQpZ-tuEVCUwWq-4";
-    var CHAT = "169427073";
-    toggle.addEventListener("click", function () {
-      form.hidden = !form.hidden;
-      if (!form.hidden) text.focus();
-    });
-    send.addEventListener("click", function () {
-      var body = text.value.trim();
-      if (!body) { note.textContent = "لطفاً متن پیام را بنویسید."; return; }
-      send.disabled = true;
-      note.textContent = "در حال ارسال…";
-      var payload = "chat_id=" + encodeURIComponent(CHAT) +
-        "&text=" + encodeURIComponent("🌐 پیام از سایت مکبّر:\n\n" + body);
-      // no-cors: the response is opaque, but the request (and the message) goes through.
-      fetch("https://tapi.bale.ai/bot" + TOKEN + "/sendMessage", {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: payload
-      })
-        .then(function () { note.textContent = "پیام شما ارسال شد ✅"; text.value = ""; })
-        .catch(function () { note.textContent = "ارسال نشد؛ اتصال اینترنت را بررسی کنید."; })
-        .finally(function () { send.disabled = false; });
-    });
-  })();
+  // The support form logic lives in a small inline-onclick script right inside the support
+  // section (plain ES5) — see the «support-form» block. Nothing to wire here.
 </script>
 </body>
 </html>
