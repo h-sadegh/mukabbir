@@ -1,0 +1,33 @@
+/* Vazirmatn — self-hosted (only the weights the site uses) so the page never depends on
+   jsDelivr, which is slow/intermittent from Iran. A render-blocking external font CSS here
+   delayed first paint AND inline script execution (buttons felt dead) on slow networks. */
+@font-face {
+  font-family: Vazirmatn;
+  src: url('webfonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url('webfonts/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url('webfonts/Vazirmatn-SemiBold.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url('webfonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url('webfonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url('webfonts/Vazirmatn-Black.woff2') format('woff2');
+  font-weight: 900; font-style: normal; font-display: swap;
+}
