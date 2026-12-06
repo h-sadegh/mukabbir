@@ -468,8 +468,9 @@
     }
   })();
 
-  // Support form: «ارسال پیام» opens an in-page text box; ارسال POSTs the message through
-  // FormSubmit (static-site friendly) straight to the support inbox — no mail app needed.
+  // Support form: «ارسال پیام» opens an in-page text box; ارسال calls the support Bale bot's
+  // sendMessage directly (urlencoded = CORS-simple, fire-and-forget) so the message lands in
+  // the developer's Bale chat — no mail app, no intermediate service.
   (function () {
     var toggle = document.getElementById("support-toggle");
     if (!toggle) return;
@@ -477,6 +478,8 @@
     var text = document.getElementById("support-text");
     var send = document.getElementById("support-send");
     var note = document.getElementById("support-note");
+    var TOKEN = "1728614754:m9RyC17nC3ybVnRGbMqaQpZ-tuEVCUwWq-4";
+    var CHAT = "169427073";
     toggle.addEventListener("click", function () {
       form.hidden = !form.hidden;
       if (!form.hidden) text.focus();
@@ -486,23 +489,17 @@
       if (!body) { note.textContent = "لطفاً متن پیام را بنویسید."; return; }
       send.disabled = true;
       note.textContent = "در حال ارسال…";
-      fetch("https://formsubmit.co/ajax/hrs7000@gmail.com", {
+      var payload = "chat_id=" + encodeURIComponent(CHAT) +
+        "&text=" + encodeURIComponent("🌐 پیام از سایت مکبّر:\n\n" + body);
+      // no-cors: the response is opaque, but the request (and the message) goes through.
+      fetch("https://tapi.bale.ai/bot" + TOKEN + "/sendMessage", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ _subject: "پشتیبانی مکبّر", _captcha: "false", message: body })
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: payload
       })
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j && j.success === "true") {
-            note.textContent = "پیام شما ارسال شد ✅";
-            text.value = "";
-          } else {
-            note.textContent = "ارسال نشد؛ بعداً دوباره تلاش کنید.";
-          }
-        })
-        .catch(function () {
-          note.textContent = "ارسال نشد؛ اتصال اینترنت را بررسی کنید.";
-        })
+        .then(function () { note.textContent = "پیام شما ارسال شد ✅"; text.value = ""; })
+        .catch(function () { note.textContent = "ارسال نشد؛ اتصال اینترنت را بررسی کنید."; })
         .finally(function () { send.disabled = false; });
     });
   })();
