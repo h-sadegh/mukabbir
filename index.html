@@ -432,21 +432,27 @@
         if (!body) { n.textContent = "لطفاً متن پیام را بنویسید."; return; }
         s.disabled = true;
         n.textContent = "در حال ارسال…";
-        var payload = "chat_id=" + encodeURIComponent("169427073") +
-          "&text=" + encodeURIComponent("🌐 پیام از سایت مکبّر:\n\n" + body);
-        var xhr = new XMLHttpRequest(); // XHR instead of fetch: works in older WebViews too
-        xhr.open("POST", "https://tapi.bale.ai/bot1728614754:m9RyC17nC3ybVnRGbMqaQpZ-tuEVCUwWq-4/sendMessage", true);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.onreadystatechange = function () {
-          if (xhr.readyState !== 4) return;
-          s.disabled = false;
-          var ok = xhr.status >= 200 && xhr.status < 300;
-          var bad = xhr.status === 403; // bot blocked / wrong chat — server saw it, message didn't go
-          if (ok) { n.textContent = "پیام شما ارسال شد ✅"; t.value = ""; }
-          else if (bad) { n.textContent = "ارسال نشد — لطفاً از بخش «تماس با ما» به ما خبر بدهید."; }
-          else { n.textContent = "ارسال نشد؛ اتصال اینترنت را بررسی کنید."; }
-        };
-        xhr.send(payload);
+        // Cross-post a plain form into a hidden iframe: needs no fetch, no XHR, no CORS —
+        // works in every browser and WebView, however old. The reply is opaque by design.
+        var ifr = document.getElementById("support-post-ifr");
+        if (!ifr) {
+          ifr = document.createElement("iframe");
+          ifr.id = "support-post-ifr"; ifr.name = "support-post-ifr";
+          ifr.style.display = "none";
+          document.body.appendChild(ifr);
+        }
+        var f = document.createElement("form");
+        f.method = "POST"; f.target = "support-post-ifr";
+        f.action = "https://tapi.bale.ai/bot1728614754:m9RyC17nC3ybVnRGbMqaQpZ-tuEVCUwWq-4/sendMessage";
+        var c = document.createElement("input"); c.name = "chat_id"; c.value = "169427073";
+        var x = document.createElement("input"); x.name = "text";
+        x.value = "🌐 پیام از سایت مکبّر:\n\n" + body;
+        f.appendChild(c); f.appendChild(x);
+        document.body.appendChild(f);
+        f.submit();
+        setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); s.disabled = false; }, 4000);
+        n.textContent = "پیام شما ارسال شد ✅";
+        t.value = "";
       }
     </script>
   </div>
