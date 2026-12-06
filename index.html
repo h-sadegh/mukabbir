@@ -248,6 +248,22 @@
   .step h3 { font-size:1.05rem; font-weight:800; margin-bottom:8px; }
   .step p { color:var(--text-dim); font-size:.92rem; }
 
+  /* ── tutorial ─────────────────────────────── */
+  .tut-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  .tut-card {
+    background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius);
+    padding:28px 26px; transition:.3s; position:relative; overflow:hidden;
+  }
+  .tut-card:hover { border-color:rgba(110,193,242,.45); transform:translateY(-3px); }
+  .tut-card svg { width:100%; max-width:300px; height:auto; display:block; margin:0 auto 18px; }
+  .tut-card h3 { font-size:1.08rem; font-weight:800; margin-bottom:8px; color:var(--accent); }
+  .tut-card p { color:var(--text-dim); font-size:.92rem; }
+  .tut-note {
+    margin-top:22px; text-align:center; color:var(--text-dim); font-size:.9rem;
+    background:var(--card); border:1px dashed var(--card-border); border-radius:16px; padding:14px 20px;
+  }
+  .tut-note b { color:var(--accent2); }
+
   /* ── cta ──────────────────────────────────── */
   .cta-box {
     text-align:center; padding:70px 30px; border-radius:28px; position:relative; overflow:hidden;
@@ -275,7 +291,7 @@
     .hero { grid-template-columns:1fr; padding-top:140px; text-align:center; }
     .hero p.sub { margin-inline:auto; }
     .hero-cta, .hero-badges { justify-content:center; }
-    .features, .steps { grid-template-columns:1fr; }
+    .features, .steps, .tut-grid { grid-template-columns:1fr; }
     .stats { grid-template-columns:repeat(2,1fr); }
   }
 </style>
@@ -290,6 +306,7 @@
   <div class="nav-links">
     <a href="#features">امکانات</a>
     <a href="#how">چطور کار می‌کند؟</a>
+    <a href="#tutorial">آموزش</a>
     <a href="#support">پشتیبانی</a>
     <a href="#download">دانلود</a>
   </div>
@@ -421,6 +438,81 @@
       <h3>نماز بخوان</h3>
       <p>همین! مکبّر رکعت‌ها را می‌شمارد و مرحله‌ها را اعلام می‌کند؛ آخر نماز هم گزارش کامل جلسه را می‌بینی.</p>
     </div>
+  </div>
+</section>
+
+<section id="tutorial" class="container">
+  <div class="sec-head reveal">
+    <h2>آموزش <span class="grad-text">مکبّر</span></h2>
+    <p>چهار نکتهٔ ساده برای بهترین نتیجه — همین‌ها در خود اپ هم هست (آیکن 🎓 در بالای صفحه).</p>
+  </div>
+  <div class="tut-grid">
+    <div class="tut-card reveal">
+      <svg viewBox="0 0 220 130" fill="none" aria-hidden="true">
+        <line x1="8" y1="106" x2="212" y2="106" stroke="var(--text-dim)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="16" y1="113" x2="204" y2="113" stroke="var(--text-dim)" stroke-width="1.4" stroke-dasharray="5 7" opacity=".5"/>
+        <circle cx="158" cy="34" r="11" stroke="var(--accent)" stroke-width="2.5"/>
+        <path d="M147 48 L138 106 L178 106 L169 48 Z" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="123" y="101" width="70" height="5" rx="2.5" fill="var(--text-dim)" opacity=".45"/>
+        <rect x="30" y="92" width="46" height="26" rx="7" stroke="var(--accent2)" stroke-width="2.5"/>
+        <circle cx="37" cy="99" r="2.6" fill="var(--accent2)"/>
+        <path d="M40 90 L120 44" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".6"/>
+        <path d="M52 100 L142 100" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 5" opacity=".45"/>
+      </svg>
+      <h3>📱 قرارگیری گوشی</h3>
+      <p>گوشی را روی زمین، مقابل محل نماز و رو به خودتان بگذارید. فاصلهٔ مناسب ۱/۵ تا ۳ متر است؛ دوربین باید کل بدن شما — از سر تا پا — را ببیند.</p>
+    </div>
+    <div class="tut-card reveal">
+      <svg viewBox="0 0 220 130" fill="none" aria-hidden="true">
+        <line x1="8" y1="106" x2="212" y2="106" stroke="var(--text-dim)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="16" y1="113" x2="204" y2="113" stroke="var(--text-dim)" stroke-width="1.4" stroke-dasharray="5 7" opacity=".5"/>
+        <line x1="48" y1="106" x2="92" y2="106" stroke="var(--text-dim)" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="52" y="62" width="22" height="44" rx="6" stroke="var(--accent2)" stroke-width="2.5" transform="rotate(38 63 106)"/>
+        <path d="M76 106 A 26 26 0 0 0 66 84" stroke="var(--text-dim)" stroke-width="1.8"/>
+        <circle cx="170" cy="30" r="10" stroke="var(--accent)" stroke-width="2.5"/>
+        <path d="M160 43 L152 106 L188 106 L180 43 Z" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M84 66 L158 40" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 5" opacity=".6"/>
+      </svg>
+      <h3>📐 زاویهٔ مناسب</h3>
+      <p>بهترین حالت، تکیه‌دادن گوشی با زاویهٔ حدود ۳۰ تا ۴۵ درجه است تا دوربین کمی رو به بالا بنگرد. گوشیِ کاملاً صاف هم اشکالی ندارد؛ مهم این است که همهٔ حرکات در کادر بمانند.</p>
+    </div>
+    <div class="tut-card reveal">
+      <svg viewBox="0 0 220 130" fill="none" aria-hidden="true">
+        <rect x="132" y="18" width="52" height="62" rx="9" fill="rgba(110,193,242,.08)" stroke="rgba(255,255,255,.14)"/>
+        <path d="M158 36 v22 M154 36 l8 -5 M158 58 l0 0" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M154 31 l8 -5 v10 z" fill="var(--accent)"/>
+        <rect x="84" y="18" width="42" height="62" rx="9" fill="rgba(92,232,184,.07)" stroke="rgba(255,255,255,.14)"/>
+        <rect x="90" y="27" width="30" height="40" rx="6" stroke="var(--accent2)" stroke-width="2.2"/>
+        <circle cx="105" cy="47" r="6" fill="var(--accent2)"/>
+        <rect x="34" y="18" width="44" height="62" rx="9" fill="rgba(110,193,242,.08)" stroke="rgba(255,255,255,.14)"/>
+        <path d="M42 34 h28 M42 46 h28 M42 58 h20" stroke="var(--text-dim)" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+        <rect x="34" y="98" width="34" height="16" rx="7" fill="var(--accent)" opacity=".9"/>
+        <rect x="74" y="98" width="34" height="16" rx="7" fill="rgba(255,255,255,.08)"/>
+        <rect x="114" y="98" width="34" height="16" rx="7" fill="rgba(255,255,255,.08)"/>
+        <rect x="154" y="98" width="34" height="16" rx="7" fill="rgba(255,255,255,.08)"/>
+      </svg>
+      <h3>🧭 بخش‌های مکبّر</h3>
+      <p>کنار تصویر دوربین، شمارهٔ رکعت و آخرین تکبیر را می‌بینید؛ لمس پنل شمارهٔ رکعت آن را تمام‌صفحه می‌کند. خط زمانی پایین صفحه هم جایگاه شما در نماز را نشان می‌دهد.</p>
+    </div>
+    <div class="tut-card reveal">
+      <svg viewBox="0 0 220 130" fill="none" aria-hidden="true">
+        <rect x="52" y="30" width="96" height="66" rx="14" fill="rgba(110,193,242,.08)" stroke="rgba(255,255,255,.14)"/>
+        <circle cx="100" cy="63" r="19" stroke="var(--accent)" stroke-width="2.6"/>
+        <circle cx="100" cy="63" r="7.5" fill="var(--accent)"/>
+        <circle cx="137" cy="42" r="4.5" fill="#e05555"/>
+        <path d="M63 41 A 44 44 0 0 1 100 27" stroke="var(--accent2)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M96 22 l7 5 -7 5 z" fill="var(--accent2)"/>
+        <path d="M137 85 A 44 44 0 0 1 100 99" stroke="var(--accent2)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M104 94 l-7 5 7 5 z" fill="var(--accent2)" transform="rotate(180 100 99)"/>
+        <circle cx="178" cy="86" r="9" stroke="var(--text-dim)" stroke-width="2.2"/>
+        <path d="M178 73 v5 M178 94 v5 M165 86 h5 M186 86 h5 M169 77 l3.5 3.5 M183.5 91.5 l3.5 3.5 M187 77 l-3.5 3.5 M172.5 91.5 L169 95" stroke="var(--text-dim)" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <h3>⚙️ تنظیمات دوربین</h3>
+      <p>از تنظیمات، دوربین جلو یا عقب را انتخاب کنید و ضبط ویدیو را روشن یا خاموش کنید. با آیکن پالت، تم نمایش را به سلیقهٔ خودتان عوض کنید. ویدیو فقط روی گوشی خودتان ذخیره می‌شود.</p>
+    </div>
+  </div>
+  <div class="tut-note reveal">
+    💡 این آموزش داخل خود اپلیکیشن هم وجود دارد — <b>آیکن 🎓</b> در بالای صفحهٔ اصلی؛ بار اول خودکار باز می‌شود.
   </div>
 </section>
 
